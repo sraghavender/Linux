@@ -121,6 +121,41 @@ cd build
 make
 sudo make install
 
+# uninstall
+sudo make uninstall
+
 **********************************
+
+How to use cmake
+*******************************
+# Clone this repo
+git clone https://gitlab.com/aminosbh/basic-c-sdl-project.git
+cd basic-c-sdl-project
+
+# Create a build folder
+mkdir build
+cd build
+
+# Build
+cmake ..
+make
+
+# Run
+./basic-c-sdl-project
+
+
+
+With CMake
+from SDL dir for e.g run the following command.it will create build dir automatically
+cmake -S . -B build
+cmake --build build --parallel
+#install in /usr/local dir
+sudo cmake --install build --prefix /usr/local
+#if cmake fail with sudo 
+sudo env "PATH=$PATH" cmake <your-arguments>
+# check package ver and location
+pkg-config --modversion sdl3
+pkg-config --variable=pcfiledir sdl3
+
 
 
