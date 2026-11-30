@@ -1,0 +1,60 @@
+   gh repo create --source=. --public --push  
+   git clone git@github.com:sraghavender/JavaTutorial.git
+   71  git status
+   72  git
+   79  git clone git@github.com:sraghavender/JavaTutorial.git
+   82  git clone git@github.com:sraghavender/JavaTutorial.git
+   85  git status
+   86  git add .idea
+   87  git add JavaTutorial.iml
+   88  git status
+   89  git commit -m "untracked files"
+   90  git status
+   98  rm .git
+   99  rm -f .git
+  100  rm -rf .git
+  102  git clone git@github.com:sraghavender/JavaTutorial.git
+  402  git status
+  673  git init
+  674  git status
+  675  git add .
+  676  git commit -m "cisco python tutorial" 
+  677  git status
+  678  git branch
+  679  git branch -M main
+  680  git branch
+  681  git remote add origin https://github.com/sraghavender/python.git
+  682  git push -u  origin main
+  683  git remote remove origin
+  684  git push -u origin main
+  685  git@github.com:sraghavender/python.git
+  686  git remote add origin git@github.com:sraghavender/python.git
+  687  git push -u origin main
+  714  git status
+  715  git add .
+  716  git status
+  717  git commit -m "variables"
+  718  git status
+  720  git push -u origin main
+  735  git status
+  736  git add out/src/com/raghavender/basics/innerclasses/
+  737  git add /out/src/com/raghavender/basics/innerclasses/
+  834  git clone https://github.com/libsdl-org/SDL.git vendored/SDL
+  847  git clone https://github.com/libsdl-org/SDL
+  906  git clone https://github.com/libsdl-org/SDL.git -b SDL2
+  930  git clone https://gitlab.com/aminosbh/basic-c-sdl-project.git
+  969  git status
+  971  git status
+  972  git add Variable/Lab1.py
+  973  git add Lab1.py
+  974  git add Variables/Lab1.py
+  975  git status
+  976  git commit -m "Lab1.py file added"
+  977  git add .
+  978  git status
+  979  git commit -m "Interations added"
+  980  git branch
+  981  git push -u origin main
+  983  git log
+  986  git status
+  git rm -r --cached 

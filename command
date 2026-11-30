@@ -34,7 +34,11 @@ Socket File	s	/run/, /tmp/	Allows two-way (full-duplex) inter-process communicat
 *************************************************************
 ls -lrt | grep server.log
 ls -lrt | grep 100100582803
-
+ls fun*      //with wild cards
+ls -lrt *.c //with wild cards
+ls -lrt arra?.c // with single unknown char
+ls file[!a-z].txt //char not in the set
+ls file[^a-z].txt //char not in the set
 
 #file permissions
 u- user
@@ -56,12 +60,14 @@ cd .. go one level down
 
 #creating files in linux
 touch filename
+touch report_{A,B,C}.txt //create multiple files 
 bash script--- create a file with .sh ext and add commands/ bash code. To run ./filename.sh
 
 
 nohup - ignores HUP(hangup) signal
 
 #copy or move
+cp report_[A-C].txt backup/ //copy files with wild cards to backup folder
 cp -r dir1  dir2
 mv dir1 dir2
 
@@ -74,8 +80,8 @@ more filename.ext and then /"search string"
 
 # linux processess
 ps -ef | grep jvm
-ps -ef | grep java(MSI)
-ps -fu wbmadm( list processes run on the server with specific user)
+ps -ef | grep java
+ps -fu wb( list processes run on the server with specific user)
 ps -fu tomcat( list processes run on the server with specific user)
 top list all the processes on the server (more to less)
 kill -9 PID
@@ -87,10 +93,12 @@ df -h
 du -h list space of foldersdf
 du -sh lists empty space
 du -a | sort -n -r | head -n 20
-
+# display amount of free and used memory in the system
+free -hl
+free -m //display in megabytes
 
 # looking for information in a file or directory
-grep MSI329 msi.log
+grep 329 si.log
 grep OutOfMemory msi.log
 find . -type f -exec grep 'userhome' /dev/null {} +
 find "debug" in the dir and sub dir
@@ -107,6 +115,8 @@ ipconfig " inet is ip the address of the mechine"
 echo "this was test" >> test.txt "add text to the second line in the file"
 ping "Test connection to a server/device"
 netdiscover
+ss -tulnp //To check open (listening) ports on Linux.(netstat)
+sudo ss -tulnp | grep :80
 
 #start or reboot linux server
 sudo reboot or shutdown
@@ -156,6 +166,19 @@ sudo env "PATH=$PATH" cmake <your-arguments>
 # check package ver and location
 pkg-config --modversion sdl3
 pkg-config --variable=pcfiledir sdl3
+
+# How to Troubleshoot a Slow Linux Server
+1)uptime (load avarage in last 1,5,15 mins)
+E.g 8.40,4.12,2,05
+2)top -c 
+press 'P' to sort by CPU usage
+press 'M' to sort by Memory usage
+press '1' to sort by individual CPU cores
+check the process usage in %
+3)free -m //check for available memory and swap memory
+4)iostat -xz / refresh every one sec to see the spike in real time.
+6)ss -s // check for established and timewait parameters
+
 
 
 
