@@ -109,7 +109,7 @@ du -h list space of folders
 du -sh lists empty space
 du -a | sort -n -r | head -n 20
 # display amount of free and used memory in the system
-free -hl
+free -hl //display in gigabytes
 free -m //display in megabytes
 
 # looking for information in a file or directory
@@ -119,8 +119,8 @@ find . -type f -exec grep 'userhome' /dev/null {} +
 find "debug" in the dir and sub dir
 $find . -name \*.cpp -exec grep -q "debug" '{}' \; -print
 E.g: find . -type f -exec grep '100100582803' /dev/null {} +
-find -name "server.xml"
-find . -name server.xml
+find -name "server.xml" // search subdirectories
+find . -name server.xml // search subdirectories
 find / -name "server.xml"
 #create symbolic links
 ln -s fullpath linkname
