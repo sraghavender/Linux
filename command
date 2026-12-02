@@ -57,13 +57,17 @@ history >>history.txt
 cd - switches your current working directory back to the previous directory you were in and prints its path.
 cd ~/ appends home directory
 cd .. go one level down
-
+#make directory
+mkdir foldername
+mkdir -p test/test1/test2
 #creating files in linux
 touch filename
 touch report_{A,B,C}.txt //create multiple files 
 bash script--- create a file with .sh ext and add commands/ bash code. To run ./filename.sh
-
-
+#echo
+echo "my first line" > test.txt( creates a file called "test.txt" with txt)
+echo "this was test" >> test.txt "add text to the next line in the file"
+echo -e "firstline\nsecondline " > echomulti.txt (multiple lines)
 nohup - ignores HUP(hangup) signal
 
 #copy or move
@@ -86,11 +90,22 @@ ps -fu tomcat( list processes run on the server with specific user)
 top list all the processes on the server (more to less)
 kill -9 PID
 kill -15 PID
-
+#systemctl
+sudo systemctl status postgresql-16
+sudo systemctl stop postgresql-16
+sudo systemctl status postgresql-16
+sudo systemctl disable postgresql-16
+sudo systemctl enable postgresql-16
+sudo systemctl start postgresql-16
+list-units --type=service(list services)
+list-units --type=service --state=running(list all running services)
+list-units --type=service --state=enabled(
+systemctl list-unit-files --type=service(List all installed service files)
 #linux disk/storage
 df -k
 df -h
-du -h list space of foldersdf
+df -hx tmpfs --total(best)
+du -h list space of folders
 du -sh lists empty space
 du -a | sort -n -r | head -n 20
 # display amount of free and used memory in the system
@@ -107,12 +122,28 @@ E.g: find . -type f -exec grep '100100582803' /dev/null {} +
 find -name "server.xml"
 find . -name server.xml
 find / -name "server.xml"
-
+#create symbolic links
+ln -s fullpath linkname
+/home/ragh/Linux(link is created in this dir with name "mylink")
+ln -s ~/Linux/playground/text2.txt mylink
+unlink mylink(remove sybolic link)
+readlink or realpath to show the path of the link
+# install new software
+sudo dnf upgrade //upgrade all packages
+sudo dnf upgrade --refresh
+sudo dnf check-update // check for updates
+sudo dnf install <package name> //package name from previous command
+// In case of failure during upgrade
+sudo dnf clean all
+sudo rm -rf /var/cache/dnf/*pgdg*
+sudo dnf makecache
+sudo dnf --disablerepo=* -y install https://postgresql.org
+sudo yum list available | grep pgadmin4-9*
+sudo yum install pgadmin4-desktop.x86_64
 
 #linux networking
 ip a " inet is ip the address of the mechine"
 ipconfig " inet is ip the address of the mechine"
-echo "this was test" >> test.txt "add text to the second line in the file"
 ping "Test connection to a server/device"
 netdiscover
 ss -tulnp //To check open (listening) ports on Linux.(netstat)
