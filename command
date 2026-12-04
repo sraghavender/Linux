@@ -114,6 +114,15 @@ free -m //display in megabytes
 
 # looking for information in a file or directory
 grep 329 si.log
+grep -i error filename (ignore case)
+grep -c error filename(gives the count of the search critiria)
+grep -n error filename(line numbers of the search critiria
+grep '^java' application.log //matches start of the line
+grep -E '[0-9]+' filename (Matches 1 or more occurrences)
+grep -iE 'error|log|info' application.log (matches anyone or all)
+grep -E '[0-9]' filename
+grep -E '[A-Z]' filename
+grep -Ei 'erro?' filename (matches o or 1 occorrence
 grep OutOfMemory msi.log
 find . -type f -exec grep 'userhome' /dev/null {} +
 find "debug" in the dir and sub dir
