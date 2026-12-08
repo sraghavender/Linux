@@ -127,10 +127,15 @@ grep OutOfMemory msi.log
 find . -type f -exec grep 'userhome' /dev/null {} +
 find "debug" in the dir and sub dir
 $find . -name \*.cpp -exec grep -q "debug" '{}' \; -print
-E.g: find . -type f -exec grep '100100582803' /dev/null {} +
+E.g: find . -type f -exec grep '100100582803' /dev/null {} +\;
 find -name "server.xml" // search subdirectories
 find . -name server.xml // search subdirectories
 find / -name "server.xml"
+find [path] [search_criteria] -exec [command] {} \;
+• {}: A placeholder that find automatically replaces with the current file path it found.
+• \;: Tells find where the -exec command ends.
+find . -type f -name "*.log" -exec grep -iE 'error' {} \;
+find . -name \*.cpp -exec grep -q 'include' {} \; -print (print will print the value of {})
 #create symbolic links
 ln -s fullpath linkname
 /home/ragh/Linux(link is created in this dir with name "mylink")
