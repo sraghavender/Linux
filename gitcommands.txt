@@ -12,16 +12,21 @@
   git remote remove origin
   //show the git history
   git log
-  //
+  //update local and remore repo and sync
+  e.g
+  rm text.txt(local) to update the remote repo follow below steps
   git rm -r --cached
   git rm --cached path/to/your/file.txt(particular file)
+  stage
+  commit
+  push
   //undo commit locally
   git reset --soft HEAD~1
-  //undo commit to remote
-  git revert HEAD
   //undo staging 
   git restore --staged <file>
   git restore --staged . // all files
+  //undo commit to remote
+  git revert HEAD
   //git blame -Each line shows the short commit hash, the author, the date and time
   git blame index.html
   //ignore files 
