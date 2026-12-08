@@ -10,10 +10,21 @@
   git branch -M main
   git push -u  origin main
   git remote remove origin
+  //show the git history
   git log
+  //
   git rm -r --cached
+  git rm --cached path/to/your/file.txt(particular file)
+  //undo commit locally
+  git reset --soft HEAD~1
+  //undo commit to remote
+  git revert HEAD
   //undo staging 
   git restore --staged <file>
   git restore --staged . // all files
   //git blame -Each line shows the short commit hash, the author, the date and time
   git blame index.html
+  //ignore files 
+  vi .gitignore
+  add file to gitignore(use git status)
+  
