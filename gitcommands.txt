@@ -1,4 +1,7 @@
-  gh repo create --source=. --public --push  
+  //To create a remote repo from local command line
+  
+  gh repo create myproject --source=. --public --clone
+  gh repo create myproject --source=. --public --push(existing git project)  
   git clone git@github.com:sraghavender/JavaTutorial.git
   git init
   git status
@@ -13,13 +16,11 @@
   //show the git history
   git log
   //update local and remore repo and sync
+  to delete file and update the remote repo follow below steps
   e.g
-  rm text.txt(local) to update the remote repo follow below steps
-  git rm -r --cached
-  git rm --cached path/to/your/file.txt(particular file)
-  stage
-  commit
-  push
+  git rm text.txt(local+git) 
+  git commit -m "files deleted"
+  git push -u  origin main
   //undo commit locally
   git reset --soft HEAD~1
   //undo staging 
@@ -29,7 +30,8 @@
   git revert HEAD
   //git blame -Each line shows the short commit hash, the author, the date and time
   git blame index.html
-  //ignore files 
+  //ignore files
+  git check-ignore text1.txt(check file in the ignore list)
   vi .gitignore
   add file to gitignore(use git status)
   stage and push this file to remote repo  
