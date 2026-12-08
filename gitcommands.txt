@@ -27,4 +27,4 @@
   //ignore files 
   vi .gitignore
   add file to gitignore(use git status)
-  
+  stage and push this file to remote repo  
